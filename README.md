@@ -25,18 +25,17 @@ Module documentation is [published on Pursuit](http://pursuit.purescript.org/pac
 ./bin/test -c
 ```
 
-The runner uses the sibling `../purust` compiler and its Spago installation, the
-TAST-enabled PureScript fork (or the executable selected by `PURS`), and Cargo.
-`-c` rebuilds Purust and removes this package's Spago caches. Every invocation
-regenerates this package's TAST and Rust output, compiles the Rust FFI, and checks
-exact process output. Test processes have a 10-second timeout.
+The runner uses `purust` (or the executable selected by `PURUST_BIN`) and Cargo.
+`-c` clears this package's Spago caches before refetching dependencies. Every
+invocation regenerates Rust output, compiles the Rust FFI, and checks exact
+process output. Test processes have a 10-second timeout.
 
-`test/Main.purs` preserves the upstream fixture unchanged. `test/Go.purs`
-preserves the Go port's fixture with only its module renamed to `Test.Go`; both
-must print `Hello World`. Additional assertions pass `unsafeCoerce` as a
-first-class function through a foreign callback and cover scalar identities,
-compatible newtypes, records, collections, captured functions, and effects
-that remain deferred and can be run repeatedly.
+`test/Main.purs` preserves the upstream fixture unchanged. `test/NewtypeCoerce.purs`
+verifies `unsafeCoerce` on `Functor` collections of newtypes; both must print
+`Hello World`. Additional assertions pass `unsafeCoerce` as a first-class
+function through a foreign callback and cover scalar identities, compatible
+newtypes, records, collections, captured functions, and effects that remain
+deferred and can be run repeatedly.
 
 The polymorphic Rust FFI preserves the common `Value` representation. This is
 not a conversion between different native layouts: callers still have to

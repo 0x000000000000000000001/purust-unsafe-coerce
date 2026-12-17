@@ -1,4 +1,4 @@
-module Test.Go where
+module Test.NewtypeCoerce where
 
 import Effect (Effect)
 import Effect.Console (log)

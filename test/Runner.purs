@@ -6,7 +6,7 @@ import Effect (Effect)
 import Effect.Console (log)
 import Effect.Ref as Ref
 import Test.Assert (assert, assertEqual)
-import Test.Go as Go
+import Test.NewtypeCoerce as NewtypeCoerce
 import Test.Main as Original
 import Test.Probe (callBoundary, hide, scenario)
 import Unsafe.Coerce (unsafeCoerce)
@@ -59,7 +59,7 @@ main :: Effect Unit
 main = case scenario of
   0 -> do
     Original.main
-    Go.main
+    NewtypeCoerce.main
     checks
   1 -> do
     log (callBoundary unsafeCoerce (hide 42) :: String)
